@@ -18,6 +18,7 @@ package com.techsenger.weaverbird.gui.console;
 
 import com.techsenger.shellfx.core.popup.PopupParams;
 import com.techsenger.shellfx.core.settings.ShellSettings;
+import com.techsenger.shellfx.core.window.WindowType;
 import com.techsenger.weaverbird.executor.api.command.CommandInfo;
 import com.techsenger.weaverbird.executor.api.command.ParameterDescriptor;
 import java.util.Collection;
@@ -42,7 +43,7 @@ public class CompletionPopupParams extends PopupParams {
     public CompletionPopupParams(Collection<CommandInfo> commands, boolean sessionExists,
             List<ParameterDescriptor> parameterDescriptors, String token, CompletionPopupAwarePort popupAware,
             ShellSettings settings) {
-        super(null, false, settings);
+        super(null, WindowType.NESTED, settings);
         this.commands = commands;
         this.sessionExists = sessionExists;
         this.parameterDescriptors = parameterDescriptors;
