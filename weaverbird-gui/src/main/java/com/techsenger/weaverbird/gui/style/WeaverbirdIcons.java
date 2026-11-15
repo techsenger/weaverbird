@@ -16,6 +16,7 @@
 
 package com.techsenger.weaverbird.gui.style;
 
+import com.techsenger.shellfx.material.icon.FontIcon;
 import com.techsenger.shellfx.material.icon.StyleFontIcon;
 
 /**
@@ -24,43 +25,37 @@ import com.techsenger.shellfx.material.icon.StyleFontIcon;
  */
 public interface WeaverbirdIcons {
 
-//    String XML_FILE = "console-xml-file-icon";
-//
-//    String TEXT_FILE = "console-text-file-icon";
-//
-//    String SCRIPT_FILE = "console-script-file-icon";
+    FontIcon<?> CONSOLE = new StyleFontIcon("console-icon");
 
-    StyleFontIcon CONSOLE = new StyleFontIcon("console-icon");
+    FontIcon<?> MEMORY_LOG = new StyleFontIcon("memory-log-icon");
 
-    StyleFontIcon MEMORY_LOG = new StyleFontIcon("memory-log-icon");
+    FontIcon<?> FILE_LOG = new StyleFontIcon("file-log-icon");
 
-    StyleFontIcon FILE_LOG = new StyleFontIcon("file-log-icon");
+    FontIcon<?> DEPENDENCY = new StyleFontIcon("dependency-icon");
 
-    StyleFontIcon DEPENDENCY = new StyleFontIcon("dependency-icon");
+    FontIcon<?> DIAGRAMS = new StyleFontIcon("diagrams-icon");
 
-    StyleFontIcon DIAGRAMS = new StyleFontIcon("diagrams-icon");
+    FontIcon<?> LAYER_DIAGRAMS = new StyleFontIcon("layer-diagrams-icon");
 
-    StyleFontIcon LAYER_DIAGRAMS = new StyleFontIcon("layer-diagrams-icon");
+    FontIcon<?> FILTER = new StyleFontIcon("filter-icon");
 
-    StyleFontIcon FILTER = new StyleFontIcon("filter-icon");
+    FontIcon<?> FILTER_SETTINGS = new StyleFontIcon("filter-settings-icon");
 
-    StyleFontIcon FILTER_SETTINGS = new StyleFontIcon("filter-settings-icon");
+    FontIcon<?> WEAVERBIRD = new StyleFontIcon("weaverbird-icon");
 
-    StyleFontIcon WEAVERBIRD = new StyleFontIcon("weaverbird-icon");
+    FontIcon<?> NETWORK = new StyleFontIcon("network-icon");
 
-    StyleFontIcon NETWORK = new StyleFontIcon("network-icon");
+    FontIcon<?> REFRESH = new StyleFontIcon("refresh-icon");
 
-    StyleFontIcon REFRESH = new StyleFontIcon("refresh-icon");
+    FontIcon<?> DETACH_SESSION = new StyleFontIcon("detach-session-icon");
 
-    StyleFontIcon DETACH_SESSION = new StyleFontIcon("detach-session-icon");
+    FontIcon<?> COPY = new StyleFontIcon("copy-icon");
 
-    StyleFontIcon COPY = new StyleFontIcon("copy-icon");
+    FontIcon<?> PASTE = new StyleFontIcon("paste-icon");
 
-    StyleFontIcon PASTE = new StyleFontIcon("paste-icon");
+    FontIcon<?> CLEAR = new StyleFontIcon("clear-icon");
 
-    StyleFontIcon CLEAR = new StyleFontIcon("clear-icon");
+    FontIcon<?> ZOOM_IN = new StyleFontIcon("zoom-in-icon");
 
-    StyleFontIcon ZOOM_IN = new StyleFontIcon("zoom-in-icon");
-
-    StyleFontIcon ZOOM_OUT = new StyleFontIcon("zoom-out-icon");
+    FontIcon<?> ZOOM_OUT = new StyleFontIcon("zoom-out-icon");
 }
