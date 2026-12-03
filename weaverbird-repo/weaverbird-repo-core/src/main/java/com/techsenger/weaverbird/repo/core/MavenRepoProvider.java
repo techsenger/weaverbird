@@ -19,15 +19,19 @@ package com.techsenger.weaverbird.repo.core;
 import com.techsenger.reposium.core.MavenRepo;
 import com.techsenger.toolkit.core.SingletonFactory;
 import com.techsenger.weaverbird.core.api.Framework;
+import com.techsenger.weaverbird.core.api.component.RepositoryConfig;
 import com.techsenger.weaverbird.core.api.module.ArtifactEventListener;
 import com.techsenger.weaverbird.core.api.module.DefaultModuleArtifact;
 import com.techsenger.weaverbird.core.api.module.ModuleArtifact;
 import com.techsenger.weaverbird.core.api.module.ModuleType;
 import com.techsenger.weaverbird.core.spi.repo.RepoService;
 import java.io.IOException;
+import java.net.URI;
+import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import org.eclipse.aether.artifact.Artifact;
 import org.eclipse.aether.artifact.DefaultArtifact;
@@ -49,6 +53,37 @@ public class MavenRepoProvider implements RepoService {
         return singletonFactory.singleton();
     }
 
+    /**
+     * Returns the real path of the directory a {@code file:} URL points to.
+     *
+     * @return the real path, or {@code null} if the URL is not a {@code file:} one or the directory does not exist.
+     */
+    private static Path toFilePath(String url) {
+        var trimmed = url.trim();
+        if (!trimmed.startsWith("file:")) {
+            return null;
+        }
+        try {
+            return toRealPath(Path.of(URI.create(trimmed))).orElse(null);
+        } catch (IllegalArgumentException ex) {
+            logger.warn("Invalid file URL {}", url, ex);
+            return null;
+        }
+    }
+
+    /**
+     * Returns the real path of the directory, so the same directory reached through a link or {@code ..} is equal.
+     *
+     * @return the real path, or empty if the directory does not exist.
+     */
+    private static Optional<Path> toRealPath(Path path) {
+        try {
+            return Optional.of(path.toRealPath());
+        } catch (IOException ex) {
+            return Optional.empty();
+        }
+    }
+
     private final MavenRepo mavenRepo = new MavenRepo();
 
     private Framework framework;
@@ -58,35 +93,42 @@ public class MavenRepoProvider implements RepoService {
     }
 
     @Override
-    public boolean resolve(Map<String, String> remoteReposByName, ModuleArtifact artifact,
+    public boolean resolve(List<RepositoryConfig> repositories, ModuleArtifact artifact,
             ArtifactEventListener listener) {
-        return this.resolve(remoteReposByName, List.of(artifact), listener);
+        return this.resolve(repositories, List.of(artifact), listener);
     }
 
     @Override
-    public boolean resolve(Map<String, String> remoteReposByName, List<ModuleArtifact> artifacts,
+    public boolean resolve(List<RepositoryConfig> repositories, List<ModuleArtifact> artifacts,
             ArtifactEventListener listener) {
         List<Artifact> rArtifacts = artifacts.stream()
                 .map(d -> moduleToArtifact(d))
                 .collect(Collectors.toList());
         //repositories without URL (for example, a variable was not set) are not used; order is kept.
-        Map<String, String> usedReposByName = new LinkedHashMap<>();
-        remoteReposByName.forEach((name, url) -> {
+        //a repository is local only if it is the local repository of Maven on this machine, otherwise it is remote.
+        var mavenLocalRepo = MavenRepo.findLocalRepo().flatMap(MavenRepoProvider::toRealPath).orElse(null);
+        Map<String, Path> localReposByName = new LinkedHashMap<>();
+        Map<String, String> remoteReposByName = new LinkedHashMap<>();
+        for (var repository : repositories) {
+            var url = repository.getUrl();
             if (url == null || url.isBlank()) {
-                logger.debug("Repository {} has no URL and is skipped", name);
+                logger.debug("Repository {} has no URL and is skipped", repository.getName());
+            } else if (mavenLocalRepo != null && mavenLocalRepo.equals(toFilePath(url))) {
+                localReposByName.put(repository.getName(), mavenLocalRepo);
             } else {
-                usedReposByName.put(name, url);
+                remoteReposByName.put(repository.getName(), url);
             }
-        });
+        }
         var checksumEnabled = framework.getSettings().isRepoChecksumEnabled();
-        var localRepo = framework.getPathManager().getRepositoryDirectory();
-        return mavenRepo.resolve(localRepo, usedReposByName, checksumEnabled, rArtifacts, createListener(listener));
+        var targetRepo = framework.getPathManager().getRepositoryDirectory();
+        return mavenRepo.resolve(targetRepo, localReposByName, remoteReposByName, checksumEnabled, rArtifacts,
+                createListener(listener));
     }
 
     @Override
     public List<ModuleArtifact> scanRepo() throws IOException {
-        var localRepo = framework.getPathManager().getRepositoryDirectory();
-        return mavenRepo.scanRepo(localRepo)
+        var targetRepo = framework.getPathManager().getRepositoryDirectory();
+        return mavenRepo.scanRepo(targetRepo)
                 .stream()
                 .map(a -> artifactToModule(a))
                 .collect(Collectors.toList());
@@ -99,11 +141,11 @@ public class MavenRepoProvider implements RepoService {
 
     @Override
     public boolean unresolve(List<ModuleArtifact> artifacts, ArtifactEventListener listener) {
-        var localRepo = framework.getPathManager().getRepositoryDirectory();
+        var targetRepo = framework.getPathManager().getRepositoryDirectory();
         List<Artifact> rArtifacts = artifacts.stream()
                 .map(d -> moduleToArtifact(d))
                 .collect(Collectors.toList());
-        return mavenRepo.unresolve(localRepo, rArtifacts, createListener(listener));
+        return mavenRepo.unresolve(targetRepo, rArtifacts, createListener(listener));
     }
 
     void setFramework(Framework framework) {

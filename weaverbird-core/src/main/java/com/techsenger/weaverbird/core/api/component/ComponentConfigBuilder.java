@@ -25,7 +25,6 @@ import com.techsenger.weaverbird.core.impl.component.DefaultComponentConfig;
 import com.techsenger.weaverbird.core.impl.component.DefaultParentConfig;
 import com.techsenger.weaverbird.core.impl.module.DefaultModuleConfig;
 import com.techsenger.weaverbird.core.impl.module.DefaultModuleDirective;
-import com.techsenger.weaverbird.core.impl.repo.DefaultRepositoryConfig;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;

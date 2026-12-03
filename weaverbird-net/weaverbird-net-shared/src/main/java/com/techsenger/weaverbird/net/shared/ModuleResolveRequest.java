@@ -28,15 +28,15 @@ public class ModuleResolveRequest implements Request {
 
     private DefaultModuleArtifact artifact;
 
-    private Map<String, String> remoteReposByName;
+    private Map<String, String> reposByName;
 
     public ModuleResolveRequest() {
 
     }
 
-    public ModuleResolveRequest(DefaultModuleArtifact artifact, Map<String, String> remoteReposByName) {
+    public ModuleResolveRequest(DefaultModuleArtifact artifact, Map<String, String> reposByName) {
         this.artifact = artifact;
-        this.remoteReposByName = remoteReposByName;
+        this.reposByName = reposByName;
     }
 
     public DefaultModuleArtifact getArtifact() {
@@ -47,11 +47,11 @@ public class ModuleResolveRequest implements Request {
         this.artifact = artifact;
     }
 
-    public Map<String, String> getRemoteReposByName() {
-        return remoteReposByName;
+    public Map<String, String> getReposByName() {
+        return reposByName;
     }
 
-    public void setRemoteReposByName(Map<String, String> remoteReposByName) {
-        this.remoteReposByName = remoteReposByName;
+    public void setReposByName(Map<String, String> reposByName) {
+        this.reposByName = reposByName;
     }
 }

@@ -237,9 +237,9 @@ public class DomainClient extends AbstractDomainClient {
         return response.getComponentDescriptors();
     }
 
-    public List<DefaultMessage> resolveModule(DefaultModuleArtifact artifact, Map<String, String> remoteReposByName)
+    public List<DefaultMessage> resolveModule(DefaultModuleArtifact artifact, Map<String, String> reposByName)
             throws ClientException, ServerException {
-        var response = sendRequest(Endpoints.MODULE_RESOLVE, new ModuleResolveRequest(artifact, remoteReposByName),
+        var response = sendRequest(Endpoints.MODULE_RESOLVE, new ModuleResolveRequest(artifact, reposByName),
                 ModuleResolveResponse.class);
         return response.getMessages();
     }

@@ -19,6 +19,8 @@ package com.techsenger.weaverbird.executor.impl.commands;
 import com.beust.jcommander.IStringConverter;
 import com.beust.jcommander.Parameter;
 import com.techsenger.toolkit.core.StringUtils;
+import com.techsenger.weaverbird.core.api.component.DefaultRepositoryConfig;
+import com.techsenger.weaverbird.core.api.component.RepositoryConfig;
 import com.techsenger.weaverbird.core.api.message.MessageArtifactEventListener;
 import com.techsenger.weaverbird.core.api.message.MessagePrinter;
 import com.techsenger.weaverbird.core.api.module.DefaultModuleArtifact;
@@ -30,7 +32,9 @@ import com.techsenger.weaverbird.executor.spi.LocalCommand;
 import com.techsenger.weaverbird.executor.spi.ParameterUtils;
 import com.techsenger.weaverbird.executor.spi.RemoteCommand;
 import com.techsenger.weaverbird.net.client.api.DomainClient;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -52,7 +56,6 @@ public class ModuleUpdateCommand extends AbstractCommand {
     }
 
     private static final String MAVEN_CENTRAL_REPO_URL = "https://repo1.maven.org/maven2/";
-
 
     @Parameter(names = {"-g", "--group-id"}, required = true, description = "sets the group id of the module")
     private String groupId;
@@ -93,16 +96,16 @@ public class ModuleUpdateCommand extends AbstractCommand {
     @Override
     public void execute(final CommandContext context, MessagePrinter printer) throws Exception {
         //we use linked hashmap to keep order
-        Map<String, String> remoteReposByName = new LinkedHashMap<>();
+        Map<String, String> reposByName = new LinkedHashMap<>();
         if (this.customRepo != null) {
             this.customRepo = ParameterUtils.unquote(this.customRepo);
-            remoteReposByName.put("custom", this.customRepo);
+            reposByName.put("custom", this.customRepo);
         }
         if (this.useCentral) {
-            remoteReposByName.put("central", MAVEN_CENTRAL_REPO_URL);
+            reposByName.put("central", MAVEN_CENTRAL_REPO_URL);
         }
-        if (remoteReposByName.isEmpty()) {
-            throw new IllegalArgumentException("Remote repos are undefined");
+        if (reposByName.isEmpty()) {
+            throw new IllegalArgumentException("Repos are undefined");
         }
         var artifact = new DefaultModuleArtifact(groupId, artifactId, version, classifier, type);
         String message = "Module was uninstalled";
@@ -111,13 +114,15 @@ public class ModuleUpdateCommand extends AbstractCommand {
             var repoService = framework.getRepoService();
             repoService.unresolve(artifact, new MessageArtifactEventListener(printer, false));
             printer.printlnMessage(message);
-            framework.getRepoService().resolve(remoteReposByName, artifact,
+            List<RepositoryConfig> repositories = new ArrayList<>();
+            reposByName.forEach((name, url) -> repositories.add(new DefaultRepositoryConfig(name, url)));
+            framework.getRepoService().resolve(repositories, artifact,
                     new MessageArtifactEventListener(printer, true));
         } else {
             var client = new DomainClient(context.getClient(), context.getSession());
             client.unresolveModule(artifact);
             printer.printlnMessage(message);
-            client.resolveModule(artifact, remoteReposByName);
+            client.resolveModule(artifact, reposByName);
         }
         printer.printlnMessage("Module was installed");
     }

@@ -54,7 +54,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -197,9 +196,8 @@ public class DefaultComponentManager implements ComponentManager {
                 throw new IllegalStateException("No repo service provided");
             }
             notifyObservers((o) -> o.onResolving(config), null);
-            Map<String, String> reposByName = new LinkedHashMap<>(); //keeping order!
-            config.getRepositories().forEach(r -> reposByName.put(r.getName(), r.getUrl()));
-            resolved = repoService.resolve(reposByName, (List<ModuleArtifact>) (List<?>) config.getModules(), listener);
+            resolved = repoService.resolve(config.getRepositories(),
+                    (List<ModuleArtifact>) (List<?>) config.getModules(), listener);
         }
         if (resolved) {
             getRegistry().getModifiableResolvedComponents().add(new ComponentEntry(config));

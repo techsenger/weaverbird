@@ -14,11 +14,11 @@
  * limitations under the License.
  */
 
-package com.techsenger.weaverbird.core.impl.repo;
-
-import com.techsenger.weaverbird.core.api.component.RepositoryConfig;
+package com.techsenger.weaverbird.core.api.component;
 
 /**
+ * The default implementation of the repository configuration, for the repositories read from a component configuration
+ * or created by code that resolves modules from given repositories.
  *
  * @author Pavel Castornii
  */
@@ -28,6 +28,12 @@ public class DefaultRepositoryConfig implements RepositoryConfig {
 
     private final String url;
 
+    /**
+     * Creates the configuration of a repository.
+     *
+     * @param name the name of the repository.
+     * @param url the URL of the repository.
+     */
     public DefaultRepositoryConfig(String name, String url) {
         this.name = name;
         this.url = url;

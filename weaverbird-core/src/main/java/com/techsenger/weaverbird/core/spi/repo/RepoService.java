@@ -16,11 +16,11 @@
 
 package com.techsenger.weaverbird.core.spi.repo;
 
+import com.techsenger.weaverbird.core.api.component.RepositoryConfig;
 import com.techsenger.weaverbird.core.api.module.ArtifactEventListener;
 import com.techsenger.weaverbird.core.api.module.ModuleArtifact;
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 
 /**
  *
@@ -29,24 +29,26 @@ import java.util.Map;
 public interface RepoService {
 
     /**
-     * Resolves artifact in local repo using remote repos.
+     * Resolves artifact in the repo of the framework using the given repos, remote and local. The newest snapshot
+     * wins, so a module installed into a local repo is used if it is newer than the one in a remote repo.
      *
-     * @param remoteReposByName
-     * @param artifact
-     * @param listener
-     * @return true if was installed and false, if not.
+     * @param repositories the repos in the order of priority; repos without URL are skipped.
+     * @param artifact the artifact to resolve.
+     * @param listener the listener of the artifact events.
+     * @return true if the artifact was resolved and false, if not.
      */
-    boolean resolve(Map<String, String> remoteReposByName, ModuleArtifact artifact, ArtifactEventListener listener);
+    boolean resolve(List<RepositoryConfig> repositories, ModuleArtifact artifact, ArtifactEventListener listener);
 
     /**
-     * Resolves artifacts in local repo using remote repos.
+     * Resolves artifacts in the repo of the framework using the given repos, remote and local. The newest snapshot
+     * wins, so a module installed into a local repo is used if it is newer than the one in a remote repo.
      *
-     * @param remoteReposByName
-     * @param artifacts
-     * @param listener
-     * @return true if was installed and false, if not.
+     * @param repositories the repos in the order of priority; repos without URL are skipped.
+     * @param artifacts the artifacts to resolve.
+     * @param listener the listener of the artifact events.
+     * @return true if all the artifacts were resolved and false, if not.
      */
-    boolean resolve(Map<String, String> remoteReposByName, List<ModuleArtifact> artifacts,
+    boolean resolve(List<RepositoryConfig> repositories, List<ModuleArtifact> artifacts,
             ArtifactEventListener listener);
 
     /**

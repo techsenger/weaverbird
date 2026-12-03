@@ -20,11 +20,15 @@ import com.techsenger.weaverbird.core.api.message.MessageArtifactEventListener;
 import com.techsenger.toolkit.http.handler.AbstractEndpointHandler;
 import com.techsenger.toolkit.http.handler.Endpoint;
 import com.techsenger.toolkit.http.response.Response;
+import com.techsenger.weaverbird.core.api.component.DefaultRepositoryConfig;
+import com.techsenger.weaverbird.core.api.component.RepositoryConfig;
 import com.techsenger.weaverbird.core.api.message.InMemoryMessagePrinter;
 import com.techsenger.weaverbird.net.server.spi.FrameworkRequestContext;
 import com.techsenger.weaverbird.net.shared.Endpoints;
 import com.techsenger.weaverbird.net.shared.ModuleResolveRequest;
 import com.techsenger.weaverbird.net.shared.ModuleResolveResponse;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -41,8 +45,9 @@ public class ModuleResolveHandler extends AbstractEndpointHandler<FrameworkReque
     public Response handle(FrameworkRequestContext context, ModuleResolveRequest request) throws Exception {
         var printer = new InMemoryMessagePrinter();
         var listener = new MessageArtifactEventListener(printer, true);
-        context.getFramework().getRepoService().resolve(request.getRemoteReposByName(), request.getArtifact(),
-                listener);
+        List<RepositoryConfig> repositories = new ArrayList<>();
+        request.getReposByName().forEach((name, url) -> repositories.add(new DefaultRepositoryConfig(name, url)));
+        context.getFramework().getRepoService().resolve(repositories, request.getArtifact(), listener);
         return new ModuleResolveResponse(printer.getMessages());
     }
 }
