@@ -17,18 +17,6 @@
 /*
     Author     : Pavel Castornii
 */
-.font-icon-view.xml-file-icon {
-    -sfx-icon-code: 984512; /* xml */
-}
-
-.font-icon-view.text-file-icon {
-    -sfx-icon-code: 985514; /* text-long */
-}
-
-.font-icon-view.script-file-icon {
-    -sfx-icon-code: 986051; /* script-text-outline */
-}
-
 .font-icon-view.console-icon {
     -sfx-icon-code: 985015; /* console */
 }
