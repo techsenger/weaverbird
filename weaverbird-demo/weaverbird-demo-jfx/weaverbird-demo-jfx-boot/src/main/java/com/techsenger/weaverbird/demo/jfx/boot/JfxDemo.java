@@ -17,8 +17,7 @@
 package com.techsenger.weaverbird.demo.jfx.boot;
 
 import com.techsenger.toolkit.core.PropertiesUtils;
-import com.techsenger.toolkit.core.os.OperatingSystem;
-import com.techsenger.toolkit.core.os.OsUtils;
+import com.techsenger.toolkit.core.os.JfxUtils;
 import com.techsenger.toolkit.core.version.Version;
 import com.techsenger.weaverbird.core.api.FrameworkFactory;
 import com.techsenger.weaverbird.core.api.FrameworkSettings;
@@ -61,15 +60,7 @@ public final class JfxDemo {
         var framework = FrameworkFactory.create(settings, frameworkPath);
 
         // OS and classifier
-        var os = OsUtils.getOs();
-        String classifier = null;
-        if (os != null) {
-            if (os == OperatingSystem.WINDOWS) {
-                classifier = "win";
-            } else {
-                classifier = os.toString().toLowerCase();
-            }
-        }
+        var classifier = JfxUtils.resolveClassifier();
         String fxClsfr = classifier;
 
         // Project properites

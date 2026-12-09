@@ -17,8 +17,7 @@
 package com.techsenger.weaverbird.demo.gui;
 
 import com.techsenger.toolkit.core.PropertiesUtils;
-import com.techsenger.toolkit.core.os.OperatingSystem;
-import com.techsenger.toolkit.core.os.OsUtils;
+import com.techsenger.toolkit.core.os.JfxUtils;
 import com.techsenger.toolkit.core.version.Version;
 import com.techsenger.weaverbird.core.api.Framework;
 import com.techsenger.weaverbird.core.api.FrameworkFactory;
@@ -51,13 +50,9 @@ public final class GuiDemo {
         var componentManager = framework.getComponentManager();
 
         // setting OS
-        var os = OsUtils.getOs();
-        if (os != null) {
-            if (os == OperatingSystem.WINDOWS) {
-                componentManager.getConfigInfo().put("javafx.classifier", "win");
-            } else {
-                componentManager.getConfigInfo().put("javafx.classifier", os.toString().toLowerCase());
-            }
+        var classifier = JfxUtils.resolveClassifier();
+        if (classifier != null) {
+            componentManager.getConfigInfo().put("javafx.classifier", classifier);
         }
 
         resolveAndStartComponent(framework, "weaverbird-repo");
