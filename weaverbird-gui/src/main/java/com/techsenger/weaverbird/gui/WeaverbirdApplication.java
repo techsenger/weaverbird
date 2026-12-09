@@ -31,7 +31,6 @@ import com.techsenger.shellfx.layout.tabhost.TabHostView;
 import com.techsenger.shellfx.layout.tabhost.TabHostViewModel;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.material.style.Density;
-import com.techsenger.shellfx.material.style.StyleClasses;
 import com.techsenger.shellfx.material.tabpane.SlantedTabPanePro;
 import com.techsenger.shellfx.material.theme.AtlantaFxTheme;
 import com.techsenger.toolkit.fx.color.ColorUtils;
@@ -96,7 +95,6 @@ public class WeaverbirdApplication extends Application {
         var workspaceViewModel = new TabHostViewModel<>(workspaceParams);
         var workspaceView = new TabHostView<>(workspaceViewModel, SlantedTabPanePro::new);
         workspaceView.initialize();
-        workspaceView.getNode().getStyleClass().add(StyleClasses.SIZE_L);
         shellView.getComposer().addWorkspace(workspaceView);
 
         new ModuleSlotRegistrar(shellView).register();

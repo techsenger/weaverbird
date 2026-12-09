@@ -51,11 +51,11 @@ public class ConsoleToolBarView<VM extends ConsoleToolBarViewModel<?>> extends A
     @Override
     protected void build() {
         super.build();
-        clearButton.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT, StyleClasses.SIZE_L);
+        clearButton.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT);
         clearButton.setTooltip(new Tooltip("Clear"));
-        copyButton.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT, StyleClasses.SIZE_L);
+        copyButton.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT);
         copyButton.setTooltip(new Tooltip("Copy"));
-        pasteButton.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT, StyleClasses.SIZE_L);
+        pasteButton.getStyleClass().addAll(StyleClasses.SQUARE, Styles.FLAT);
         pasteButton.setTooltip(new Tooltip("Paste"));
 
         getNode().getItems().addAll(clearButton, new Separator(Orientation.VERTICAL), copyButton, pasteButton,
