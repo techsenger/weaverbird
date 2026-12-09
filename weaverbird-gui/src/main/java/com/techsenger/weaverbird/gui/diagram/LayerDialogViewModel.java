@@ -57,6 +57,11 @@ public class LayerDialogViewModel<C extends LayerDialogComposer> extends Abstrac
     }
 
     @Override
+    protected LayerDialogParams getParams() {
+        return (LayerDialogParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle("Layer Diagram Configuration");

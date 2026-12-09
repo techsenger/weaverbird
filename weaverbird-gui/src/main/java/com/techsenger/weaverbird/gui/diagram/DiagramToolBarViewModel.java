@@ -64,6 +64,11 @@ public class DiagramToolBarViewModel<C extends ChildComposer> extends AbstractSe
     }
 
     @Override
+    protected DiagramToolBarParams getParams() {
+        return (DiagramToolBarParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         selectZoomLevelSource.next("100%");

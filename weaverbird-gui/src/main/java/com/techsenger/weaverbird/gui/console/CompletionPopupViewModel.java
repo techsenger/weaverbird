@@ -133,6 +133,11 @@ public class CompletionPopupViewModel<C extends PopupComposer> extends AbstractP
     }
 
     @Override
+    protected CompletionPopupParams getParams() {
+        return (CompletionPopupParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         updateItems(token);

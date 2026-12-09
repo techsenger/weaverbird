@@ -129,8 +129,6 @@ public class ConsoleTabViewModel<C extends ConsoleTabComposer> extends AbstractH
 
     private final ClientService client;
 
-    private final ClientSession initialSession;
-
     /**
      * Command executor that will execute commands from this console.
      */
@@ -160,7 +158,6 @@ public class ConsoleTabViewModel<C extends ConsoleTabComposer> extends AbstractH
     public ConsoleTabViewModel(ConsoleTabParams params) {
         super(params);
         this.client = params.getClient();
-        this.initialSession = params.getSession();
         CommandExecutor ex = null;
         try {
             ex = CommandExecutorFactory.create(params.getFramework(), params.getClient());
@@ -232,6 +229,11 @@ public class ConsoleTabViewModel<C extends ConsoleTabComposer> extends AbstractH
             updatePromptSource.next(getPrompt());
             requestFocus();
         }
+    }
+
+    @Override
+    protected ConsoleTabParams getParams() {
+        return (ConsoleTabParams) super.getParams();
     }
 
     @Override
@@ -499,7 +501,7 @@ public class ConsoleTabViewModel<C extends ConsoleTabComposer> extends AbstractH
      * creating the toolbar. Direct invocation by user code outside the composer is undefined behavior.
      */
     ClientSession getInitialSession() {
-        return initialSession;
+        return getParams().getSession();
     }
 
     ObservableSource<String> printPromptSource() {

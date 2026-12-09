@@ -56,4 +56,9 @@ public class LayerPageViewModel<C extends ChildComposer> extends AbstractPageVie
             adapter.setColored(false);
         }
     }
+
+    @Override
+    protected LayerPageParams getParams() {
+        return (LayerPageParams) super.getParams();
+    }
 }

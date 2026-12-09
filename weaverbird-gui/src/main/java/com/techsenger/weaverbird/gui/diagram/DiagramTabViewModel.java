@@ -207,6 +207,11 @@ public class DiagramTabViewModel<C extends DiagramTabComposer> extends AbstractH
     }
 
     @Override
+    protected DiagramTabParams getParams() {
+        return (DiagramTabParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setTitle("Diagrams");
@@ -283,6 +288,6 @@ public class DiagramTabViewModel<C extends DiagramTabComposer> extends AbstractH
      * creating the toolbar. Direct invocation by user code outside the composer is undefined behavior.
      */
     ClientSession getInitialSession() {
-        return session;
+        return getParams().getSession();
     }
 }

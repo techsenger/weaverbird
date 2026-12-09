@@ -75,6 +75,11 @@ public class ConsoleToolBarViewModel<C extends ChildComposer> extends AbstractSe
     }
 
     @Override
+    protected ConsoleToolBarParams getParams() {
+        return (ConsoleToolBarParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
         setCopyDisabled(true);

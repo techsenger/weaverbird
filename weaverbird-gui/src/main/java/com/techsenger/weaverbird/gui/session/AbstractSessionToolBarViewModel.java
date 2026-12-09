@@ -50,12 +50,9 @@ public abstract class AbstractSessionToolBarViewModel<C extends ChildComposer> e
 
     private final ClientService client;
 
-    private SessionToolBarParams params;
-
     public AbstractSessionToolBarViewModel(SessionToolBarParams params) {
         super(params);
         this.client = params.getClient();
-        this.params = params;
         this.session.addListener((ov, oldV, newV) -> onSessionChanged(newV));
     }
 
@@ -82,10 +79,14 @@ public abstract class AbstractSessionToolBarViewModel<C extends ChildComposer> e
     }
 
     @Override
+    protected SessionToolBarParams getParams() {
+        return (SessionToolBarParams) super.getParams();
+    }
+
+    @Override
     protected void postInitialize() {
         super.postInitialize();
-        setSession(params.getSession());
-        this.params = null;
+        setSession(getParams().getSession());
     }
 
     /**
