@@ -55,7 +55,8 @@ public class LayerDialogView<VM extends LayerDialogViewModel<?>> extends Abstrac
             var pages = getViewModel().getLayerConfigs().stream().map(c ->
                     (PageDescriptor) new DefaultPageDescriptor(c.getName(), (item) -> createPage(item, c))).toList();
             pageHost.getComposer().setPages(pages);
-            pageHost.getViewModel().selectPage(0);
+            PageHostPort port = pageHost.getViewModel();
+            port.selectPage(0);
         }
 
         @Override

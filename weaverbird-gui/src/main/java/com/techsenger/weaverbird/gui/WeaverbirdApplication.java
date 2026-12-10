@@ -20,6 +20,7 @@ import com.techsenger.shellfx.core.CoreComponentFactory;
 import com.techsenger.shellfx.core.DefaultShellContext;
 import com.techsenger.shellfx.core.DefaultShellParams;
 import com.techsenger.shellfx.core.ShellConfig;
+import com.techsenger.shellfx.core.ShellPort;
 import com.techsenger.shellfx.core.area.AreaParams;
 import com.techsenger.shellfx.core.config.ConfigData;
 import com.techsenger.shellfx.core.config.DefaultConfigManager;
@@ -84,8 +85,9 @@ public class WeaverbirdApplication extends Application {
         var shellConfig = context.getConfigManager().getOrCreateConfig(ShellConfig.class, ShellConfig::new);
         var shellParams = new DefaultShellParams(shellConfig, context);
         var shellView = CoreComponentFactory.createShell(context, stage, ShellSlots.MAIN_MENU, shellParams);
-        shellView.getViewModel().setOnClosed(() -> Platform.exit());
-        shellView.getViewModel().setTitle("Weaverbird Framework");
+        ShellPort shellPort = shellView.getViewModel();
+        shellPort.setOnClosed(() -> Platform.exit());
+        shellPort.setTitle("Weaverbird Framework");
 
         var workspaceParams = new AreaParams(null);
         var workspaceView = LayoutComponentFactory.createTabHost(SlantedTabPanePro::new, workspaceParams);
@@ -95,7 +97,7 @@ public class WeaverbirdApplication extends Application {
         new ModuleControlRegistrar(shellView, ModuleActivatorProvider.getFramework()).register();
 
         shellView.upgradeMenuBar();
-        shellView.getViewModel().setVisible(true);
+        shellPort.setVisible(true);
     }
 
 }
