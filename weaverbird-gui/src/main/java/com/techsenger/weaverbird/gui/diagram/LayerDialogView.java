@@ -22,11 +22,12 @@ import com.techsenger.shellfx.core.page.PageDescriptor;
 import com.techsenger.shellfx.core.page.PageItem;
 import com.techsenger.shellfx.core.registries.StylesheetRegistry;
 import com.techsenger.shellfx.core.window.AbstractFrameWindowView;
+import com.techsenger.shellfx.layout.LayoutComponentFactory;
 import com.techsenger.shellfx.layout.pagehost.PageHostParams;
 import com.techsenger.shellfx.layout.pagehost.PageHostPort;
 import com.techsenger.shellfx.layout.pagehost.PageHostView;
-import com.techsenger.shellfx.layout.pagehost.PageHostViewModel;
 import com.techsenger.shellfx.material.button.ResultButton;
+import com.techsenger.weaverbird.gui.GuiComponentFactory;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Priority;
@@ -64,18 +65,12 @@ public class LayerDialogView<VM extends LayerDialogViewModel<?>> extends Abstrac
 
         protected PageHostView<?> createPageHost() {
             var params = new PageHostParams(getViewModel().getConfig().getPageHost());
-            var viewModel = new PageHostViewModel<>(params);
-            var view = new PageHostView<>(viewModel);
-            view.initialize();
-            return view;
+            return LayoutComponentFactory.createPageHost(params);
         }
 
         protected LayerPageView<?> createPage(PageItem item, LayerConfig layer) {
             var params = new LayerPageParams(item, layer);
-            var viewModel = new LayerPageViewModel<>(params);
-            var view = new LayerPageView<>(viewModel);
-            view.initialize();
-            return view;
+            return GuiComponentFactory.createLayerPage(params);
         }
     }
 

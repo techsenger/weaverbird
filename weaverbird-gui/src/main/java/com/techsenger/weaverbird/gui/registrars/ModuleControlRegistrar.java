@@ -23,14 +23,11 @@ import com.techsenger.shellfx.core.registries.SimpleGroupProvider;
 import com.techsenger.shellfx.layout.tabhost.TabHostView;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.weaverbird.core.api.Framework;
+import com.techsenger.weaverbird.gui.GuiComponentFactory;
 import com.techsenger.weaverbird.gui.console.ConsoleTabConfig;
 import com.techsenger.weaverbird.gui.console.ConsoleTabParams;
-import com.techsenger.weaverbird.gui.console.ConsoleTabView;
-import com.techsenger.weaverbird.gui.console.ConsoleTabViewModel;
 import com.techsenger.weaverbird.gui.diagram.DiagramTabConfig;
 import com.techsenger.weaverbird.gui.diagram.DiagramTabParams;
-import com.techsenger.weaverbird.gui.diagram.DiagramTabView;
-import com.techsenger.weaverbird.gui.diagram.DiagramTabViewModel;
 import com.techsenger.weaverbird.gui.settings.ConsoleSettings;
 import com.techsenger.weaverbird.gui.slots.ShellSlots;
 import com.techsenger.weaverbird.gui.style.WeaverbirdIcons;
@@ -91,9 +88,7 @@ public class ModuleControlRegistrar extends AbstractControlRegistrar {
                     var config = shell.getContext().getConfigManager()
                             .getOrCreateConfig(ConsoleTabConfig.class, ConsoleTabConfig::new);
                     var params = new ConsoleTabParams(config, framework, client, null);
-                    var consoleViewModel = new ConsoleTabViewModel<>(params);
-                    var consoleView = new ConsoleTabView<>(consoleViewModel, shell);
-                    consoleView.initialize();
+                    var consoleView = GuiComponentFactory.createConsoleTab(shell, params);
                     TabHostView<?> workspace = (TabHostView<?>) shell.getComposer().getWorkspace();
                     workspace.getComposer().addTab(consoleView);
                 });
@@ -115,9 +110,7 @@ public class ModuleControlRegistrar extends AbstractControlRegistrar {
                             .getOrCreateConfig(DiagramTabConfig.class, DiagramTabConfig::new);
                     var params = new DiagramTabParams(config, framework, client, null,
                             consoleSettings.getDiagram());
-                    var diagramViewModel = new DiagramTabViewModel<>(params);
-                    var diagramView = new DiagramTabView<>(diagramViewModel, shell);
-                    diagramView.initialize();
+                    var diagramView = GuiComponentFactory.createDiagramTab(shell, params);
                     TabHostView<?> workspace = (TabHostView<?>) shell.getComposer().getWorkspace();
                     workspace.getComposer().addTab(diagramView);
                 });

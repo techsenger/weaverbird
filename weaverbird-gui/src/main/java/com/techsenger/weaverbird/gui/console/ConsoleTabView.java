@@ -25,6 +25,7 @@ import com.techsenger.toolkit.fx.utils.NodeUtils;
 import com.techsenger.toolkit.fx.value.ValueUtils;
 import com.techsenger.weaverbird.core.api.message.Message;
 import com.techsenger.weaverbird.core.api.message.MessageType;
+import com.techsenger.weaverbird.gui.GuiComponentFactory;
 import com.techsenger.weaverbird.net.client.api.ClientService;
 import com.techsenger.weaverbird.net.client.api.ClientSession;
 import java.awt.Toolkit;
@@ -123,17 +124,11 @@ public class ConsoleTabView<VM extends ConsoleTabViewModel<?>> extends AbstractH
 
         protected ConsoleToolBarView<?> createToolBar(ClientService client, ClientSession session) {
             var params = new ConsoleToolBarParams(client, session, getViewModel());
-            var viewModel = new ConsoleToolBarViewModel<>(params);
-            var view = new ConsoleToolBarView<>(viewModel);
-            view.initialize();
-            return view;
+            return GuiComponentFactory.createConsoleToolBar(params);
         }
 
         protected CompletionPopupView<?> createPopup(CompletionPopupParams params) {
-            var viewModel = new CompletionPopupViewModel<>(params);
-            var view = new CompletionPopupView<>(viewModel, getShell().getContext().getStylesheetRegistry());
-            view.initialize();
-            return view;
+            return GuiComponentFactory.createCompletionPopup(getShell().getContext().getStylesheetRegistry(), params);
         }
 
         private Point2D calculatePopupPosition(int offset) {

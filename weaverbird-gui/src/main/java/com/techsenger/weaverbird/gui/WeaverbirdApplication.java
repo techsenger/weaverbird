@@ -16,10 +16,9 @@
 
 package com.techsenger.weaverbird.gui;
 
+import com.techsenger.shellfx.core.CoreComponentFactory;
 import com.techsenger.shellfx.core.DefaultShellContext;
 import com.techsenger.shellfx.core.DefaultShellParams;
-import com.techsenger.shellfx.core.DefaultShellView;
-import com.techsenger.shellfx.core.DefaultShellViewModel;
 import com.techsenger.shellfx.core.ShellConfig;
 import com.techsenger.shellfx.core.area.AreaParams;
 import com.techsenger.shellfx.core.config.ConfigData;
@@ -27,8 +26,7 @@ import com.techsenger.shellfx.core.config.DefaultConfigManager;
 import com.techsenger.shellfx.core.window.AbstractWindowView;
 import com.techsenger.shellfx.icons.Fonts;
 import com.techsenger.shellfx.icons.IconStylesheetFactory;
-import com.techsenger.shellfx.layout.tabhost.TabHostView;
-import com.techsenger.shellfx.layout.tabhost.TabHostViewModel;
+import com.techsenger.shellfx.layout.LayoutComponentFactory;
 import com.techsenger.shellfx.material.icon.FontIconView;
 import com.techsenger.shellfx.material.style.Density;
 import com.techsenger.shellfx.material.tabpane.SlantedTabPanePro;
@@ -85,23 +83,19 @@ public class WeaverbirdApplication extends Application {
 
         var shellConfig = context.getConfigManager().getOrCreateConfig(ShellConfig.class, ShellConfig::new);
         var shellParams = new DefaultShellParams(shellConfig, context);
-        var shellViewModel = new DefaultShellViewModel<>(shellParams);
-        var shellView = new DefaultShellView<>(shellViewModel, context, stage, ShellSlots.MAIN_MENU);
-        shellView.initialize();
-        shellViewModel.setOnClosed(() -> Platform.exit());
-        shellViewModel.setTitle("Weaverbird Framework");
+        var shellView = CoreComponentFactory.createShell(context, stage, ShellSlots.MAIN_MENU, shellParams);
+        shellView.getViewModel().setOnClosed(() -> Platform.exit());
+        shellView.getViewModel().setTitle("Weaverbird Framework");
 
         var workspaceParams = new AreaParams(null);
-        var workspaceViewModel = new TabHostViewModel<>(workspaceParams);
-        var workspaceView = new TabHostView<>(workspaceViewModel, SlantedTabPanePro::new);
-        workspaceView.initialize();
+        var workspaceView = LayoutComponentFactory.createTabHost(SlantedTabPanePro::new, workspaceParams);
         shellView.getComposer().addWorkspace(workspaceView);
 
         new ModuleSlotRegistrar(shellView).register();
         new ModuleControlRegistrar(shellView, ModuleActivatorProvider.getFramework()).register();
 
         shellView.upgradeMenuBar();
-        shellViewModel.setVisible(true);
+        shellView.getViewModel().setVisible(true);
     }
 
 }

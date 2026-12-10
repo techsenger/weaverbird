@@ -19,6 +19,7 @@ package com.techsenger.weaverbird.gui.diagram;
 import com.techsenger.shellfx.core.ShellView;
 import com.techsenger.shellfx.core.tab.AbstractHostTabView;
 import com.techsenger.shellfx.material.style.StyleClasses;
+import com.techsenger.weaverbird.gui.GuiComponentFactory;
 import com.techsenger.weaverbird.net.client.api.ClientService;
 import com.techsenger.weaverbird.net.client.api.ClientSession;
 import javafx.scene.control.ScrollPane;
@@ -54,17 +55,11 @@ public class DiagramTabView<VM extends DiagramTabViewModel<?>> extends AbstractH
 
         protected DiagramToolBarView<?> createToolBar(ClientService client, ClientSession session) {
             var params = new DiagramToolBarParams(client, session, getViewModel());
-            var viewModel = new DiagramToolBarViewModel<>(params);
-            var view = new DiagramToolBarView<>(viewModel);
-            view.initialize();
-            return view;
+            return GuiComponentFactory.createDiagramToolBar(params);
         }
 
         protected LayerDialogView<?> createDialog(LayerDialogParams params) {
-            var viewModel = new LayerDialogViewModel<>(params);
-            var view = new LayerDialogView<>(viewModel, getShell().getContext().getStylesheetRegistry());
-            view.initialize();
-            return view;
+            return GuiComponentFactory.createLayerDialog(getShell().getContext().getStylesheetRegistry(), params);
         }
     }
 
